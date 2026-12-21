@@ -4,6 +4,15 @@ A fast, **local-first** library for your AI prompts. Save, tag, categorize, sear
 and reuse your best prompts right in the browser. No sign-up, no servers — your data
 lives in `localStorage` and never leaves your device.
 
+There is no hosted demo at the moment (the old one is offline), so run it on your own computer:
+
+```bash
+git clone https://github.com/alfindigital/prompt
+cd prompt
+npm install
+npm run dev       # then open the address it prints
+```
+
 ## Features
 
 - **Save & organize** prompts with tags and **nested categories**
@@ -24,12 +33,14 @@ a service worker caches the app shell for offline use.
 
 ## Develop
 
+Needs Node.js and npm (a `package-lock.json` is included; `bun` also works, `bun.lock` is included).
+
 ```bash
-bun install
-bun run dev       # start dev server
-bun run test      # unit tests (vitest)
-bun run lint      # eslint
-bun run build     # production build
+npm install
+npm run dev       # start dev server
+npm run test      # unit tests (vitest)
+npm run lint      # eslint
+npm run build     # production build
 ```
 
 ## Data & privacy
@@ -37,3 +48,13 @@ bun run build     # production build
 Everything is stored locally in your browser. Use **Export backup** regularly (and the
 automatic local snapshots) to avoid losing data when clearing browser storage or
 switching devices.
+
+**Share links are not private.** A share link carries the whole prompt (title, text,
+tags, category) inside the URL itself, encoded but not encrypted. Anyone who has the
+link can read the prompt, and nothing is uploaded to a server. Do not share prompts
+that contain secrets. The same goes for **Open in ChatGPT / Claude**: it puts the
+prompt text in the address of chatgpt.com or claude.ai.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
