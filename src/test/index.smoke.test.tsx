@@ -16,7 +16,8 @@ describe("Index page (render smoke)", () => {
     expect(screen.getByText("Polished email rewrite")).toBeInTheDocument();
     expect(screen.getByText("Code reviewer")).toBeInTheDocument();
 
-    // Toolbar search is now visible (discoverability fix)
+    // Search is behind an icon button (TopNav on desktop, BottomBar on mobile); open it
+    fireEvent.click(screen.getAllByRole("button", { name: /^search prompts$/i })[0]);
     expect(screen.getByRole("searchbox", { name: /search prompts/i })).toBeInTheDocument();
   });
 
@@ -24,6 +25,7 @@ describe("Index page (render smoke)", () => {
     render(<Index />);
     fireEvent.click(screen.getByRole("button", { name: /load starter pack/i }));
 
+    fireEvent.click(screen.getAllByRole("button", { name: /^search prompts$/i })[0]);
     const search = screen.getByRole("searchbox", { name: /search prompts/i });
     fireEvent.change(search, { target: { value: "regex" } });
 
