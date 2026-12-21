@@ -1,0 +1,68 @@
+---
+import Base from "../layouts/Base.astro";
+import AppRoot from "../components/AppRoot";
+import { SITE_URL } from "../lib/site";
+import { INTRO } from "../lib/intro-content";
+
+const title = "Promptly — AI Prompt Library";
+const description =
+  "Promptly is a fast, local-first AI prompt library. Save, tag, categorize, search, and reuse your prompts — right in your browser. No sign-up.";
+const ogDescription = "Save, tag, categorize, search, and reuse your favorite AI prompts. Local-first, fast, no sign-up.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: `${SITE_URL}/`,
+        name: "Promptly",
+        description: "A personal AI prompt library — save, organize, search, and reuse your favorite prompts.",
+        potentialAction: {
+          "@type": "SearchAction",
+          target: `${SITE_URL}/?q={search_term_string}`,
+          "query-input": "required name=search_term_string",
+        },
+      },
+      {
+        "@type": "WebApplication",
+        "@id": `${SITE_URL}/#webapp`,
+        name: "Promptly — AI Prompt Library",
+        url: `${SITE_URL}/`,
+        description:
+          "Local-first AI prompt library. Save, tag, categorize, search, favorite, duplicate, and share reusable prompts in your browser.",
+        applicationCategory: "ProductivityApplication",
+        operatingSystem: "Any",
+        browserRequirements: "Requires JavaScript and a modern browser",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        featureList: [
+          "Save and organize AI prompts",
+          "Tag and categorize prompts",
+          "Full-text search and filters",
+          "Reusable {{variables}} with fill-in",
+          "Favorites and duplication",
+          "Version history",
+          "Import/export JSON",
+          "Markdown preview",
+          "Command palette (Ctrl/Cmd+K)",
+          "Share prompts via link",
+          "Installable, offline-ready PWA",
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/#faq`,
+        mainEntity: INTRO.faq.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
+  },
+];
+---
+<Base title={title} description={description} ogDescription={ogDescription} path="/" jsonLd={jsonLd}>
+  <AppRoot client:load />
+</Base>

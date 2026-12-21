@@ -21,6 +21,7 @@ import { QuickAddForm } from "@/components/QuickAddForm";
 import { SearchFilterBar } from "@/components/SearchFilterBar";
 import { SortablePromptCard } from "@/components/SortablePromptCard";
 import { EmptyState } from "@/components/EmptyState";
+import { FirstVisitIntro } from "@/components/FirstVisitIntro";
 import { CommandPalette } from "@/components/CommandPalette";
 import { FillVariablesDialog } from "@/components/FillVariablesDialog";
 import { SharedPromptDialog } from "@/components/SharedPromptDialog";
@@ -70,9 +71,12 @@ const Index = () => {
   const refresh = useCallback(() => setVersion((v) => v + 1), []);
   const [activeTab, setActiveTab] = useState<Tab>("prompts");
 
-  const prompts = useMemo(() => getPrompts(), [version]);
-  const allTags = useMemo(() => getAllTags(), [version]);
-  const categories = useMemo(() => getCategories(), [version]);
+  // The server-rendered HTML has no localStorage, so the first client render must
+  // match it (empty library). Saved data is read right after hydration.
+  const [ready, setReady] = useState(false);
+  const prompts = useMemo(() => (ready ? getPrompts() : []), [version, ready]);
+  const allTags = useMemo(() => (ready ? getAllTags() : []), [version, ready]);
+  const categories = useMemo(() => (ready ? getCategories() : []), [version, ready]);
 
   const [search, setSearch] = useState("");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
@@ -98,6 +102,7 @@ const Index = () => {
 
   // --- Hydrate state from the URL once, handle shared links + manifest shortcuts ---
   useEffect(() => {
+    setReady(true);
     setThemeDark(isDark());
     const params = new URLSearchParams(window.location.search);
     const q = params.get("q");
@@ -122,6 +127,11 @@ const Index = () => {
 
     hydratedRef.current = true;
   }, []);
+
+  // Once real data is on screen, stop the pre-hydration CSS that hides the intro.
+  useEffect(() => {
+    if (ready) document.documentElement.classList.add("hydrated");
+  }, [ready]);
 
   // --- Reflect filter/sort state into the URL so views are bookmarkable ---
   useEffect(() => {
@@ -539,7 +549,10 @@ const Index = () => {
 
             <h2 className="sr-only">Your prompts</h2>
             {prompts.length === 0 ? (
-              <EmptyState onNewPrompt={handleNewPrompt} onLoadStarter={handleLoadStarter} />
+              <div className="first-visit">
+                <EmptyState onNewPrompt={handleNewPrompt} onLoadStarter={handleLoadStarter} />
+                <FirstVisitIntro />
+              </div>
             ) : filtered.length === 0 ? (
               <div className="text-center py-16 space-y-3">
                 <p className="text-sm text-foreground/55">No prompts match your search.</p>

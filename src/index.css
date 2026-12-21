@@ -1,3 +1,32 @@
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("/fonts/fraunces-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/inter-tight-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-400-latin.woff2") format("woff2");
+}
+
+/* Users with saved prompts (flag set by an inline script in <head>) and
+   installed-app launches never see the first-visit intro before hydration. */
+html.has-data:not(.hydrated) .first-visit { display: none; }
+@media (display-mode: standalone) {
+  html:not(.hydrated) .first-visit { display: none; }
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

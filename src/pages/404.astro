@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base
+  title="Page Not Found — Promptly"
+  description="The page you're looking for doesn't exist. Head back to your Promptly prompt library."
+  path="/404"
+  noindex
+>
+  <main class="flex min-h-screen items-center justify-center bg-muted">
+    <div class="text-center">
+      <p class="mb-2 text-4xl font-bold" aria-hidden="true">404</p>
+      <h1 class="mb-4 text-xl text-muted-foreground">Page Not Found</h1>
+      <a href="/" class="text-primary underline hover:text-primary/90">Return to Home</a>
+    </div>
+  </main>
+</Base>

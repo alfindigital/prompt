@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import Index from "@/pages/Index";
+import Index from "@/views/Index";
 
 describe("Index page (render smoke)", () => {
   it("renders the empty state, loads the starter pack, and shows cards + search", () => {

@@ -1,9 +1,10 @@
 // Promptly service worker — app-shell offline support.
 // Data lives in localStorage, so caching the shell + assets makes the app
-// fully usable offline after the first visit. No new build tooling required.
+// fully usable offline after the first visit. Bump CACHE when the shell changes:
+// activate deletes every other cache name.
 
-const CACHE = "promptly-v1";
-const CORE = ["/", "/index.html", "/manifest.json", "/favicon.svg"];
+const CACHE = "promptly-v2";
+const CORE = ["/", "/manifest.json", "/favicon.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -26,16 +27,19 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   const sameOrigin = url.origin === self.location.origin;
 
-  // SPA navigations: network-first, fall back to cached shell when offline.
+  // Navigations: network-first, fall back to the cached home page when offline.
   if (req.mode === "navigate") {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put("/", copy));
+          // Only a good home page may replace the cached shell (not a 404 page).
+          if (res.ok && url.pathname === "/") {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put("/", copy));
+          }
           return res;
         })
-        .catch(() => caches.match("/").then((r) => r || caches.match("/index.html")))
+        .catch(() => caches.match("/"))
     );
     return;
   }

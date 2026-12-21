@@ -6,6 +6,7 @@ npm-debug.log*
 node_modules
 dist
 dist-ssr
+.astro/
 *.local
 
 # Environment
@@ -27,7 +28,6 @@ secrets/
 # AI agent folders
 .agents/
 .gemini/
-.lovable/
 .cursor/
 
 # Test artifacts  

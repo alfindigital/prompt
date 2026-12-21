@@ -1,0 +1,88 @@
+---
+import "../index.css";
+import { SITE_URL } from "../lib/site";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  ogDescription?: string;
+  noindex?: boolean;
+  jsonLd?: object[];
+}
+const { title, description, path, ogDescription = description, noindex = false, jsonLd = [] } = Astro.props;
+const url = `${SITE_URL}${path}`;
+const ogImage = `${SITE_URL}/og-image.png`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Promptly" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#5a1fbf" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#120e1c" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Promptly" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+
+    <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    {!noindex && <meta property="og:url" content={url} />}
+    <meta property="og:site_name" content="Promptly" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    {jsonLd.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+
+    <script is:inline>
+      // Default to light mode; dark only if the user chose it. Also flag users
+      // who already have saved prompts so the first-visit intro never flashes.
+      (function () {
+        try {
+          var root = document.documentElement;
+          if (localStorage.getItem("theme") === "dark") root.classList.add("dark");
+          var raw = localStorage.getItem("prompt-library-prompts");
+          if (raw && raw.replace(/\s/g, "") !== "[]") root.classList.add("has-data");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <div style="max-width:640px;margin:48px auto;padding:0 24px;font-family:system-ui,sans-serif;line-height:1.6;color:#1a1330">
+        <h1>Promptly — AI Prompt Library</h1>
+        <p>Promptly is a free, local-first library for your AI prompts. Save, tag, categorize, search, and reuse your favorite prompts right in your browser — no sign-up, no servers.</p>
+        <p>Promptly needs JavaScript to run. Please enable JavaScript and reload this page.</p>
+      </div>
+    </noscript>
+    <slot />
+    {import.meta.env.PROD && (
+      <script is:inline>
+        if ("serviceWorker" in navigator) {
+          window.addEventListener("load", function () {
+            navigator.serviceWorker.register("/sw.js").catch(function () {});
+          });
+        }
+      </script>
+    )}
+  </body>
+</html>

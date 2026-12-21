@@ -30,7 +30,8 @@ npm run dev       # then open the address it prints
 
 ## Tech
 
-Vite + React + TypeScript + Tailwind + shadcn/ui. State persists to `localStorage`;
+Astro (static output) + React + TypeScript + Tailwind + shadcn/ui. The first-visit screen is
+prerendered into the HTML, then the React app takes over. State persists to `localStorage`;
 a service worker caches the app shell for offline use.
 
 ## Develop
@@ -42,7 +43,7 @@ npm install
 npm run dev       # start dev server
 npm run test      # unit tests (vitest)
 npm run lint      # eslint
-npm run build     # production build
+npm run build     # production build into dist/, then scripts/check-build.mjs checks the HTML
 ```
 
 ## Data & privacy
