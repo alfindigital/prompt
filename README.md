@@ -4,7 +4,9 @@ A fast, **local-first** library for your AI prompts. Save, tag, categorize, sear
 and reuse your best prompts right in the browser. No sign-up, no servers — your data
 lives in `localStorage` and never leaves your device.
 
-There is no hosted demo at the moment (the old one is offline), so run it on your own computer:
+**Live demo:** https://promptly-alfindigital.pages.dev (data stays in your own browser).
+
+Or run it on your own computer:
 
 ```bash
 git clone https://github.com/alfindigital/prompt
@@ -54,6 +56,14 @@ tags, category) inside the URL itself, encoded but not encrypted. Anyone who has
 link can read the prompt, and nothing is uploaded to a server. Do not share prompts
 that contain secrets. The same goes for **Open in ChatGPT / Claude**: it puts the
 prompt text in the address of chatgpt.com or claude.ai.
+
+### Peringatan (Bahasa Indonesia)
+
+**Tautan bagikan (share link) tidak privat.** Seluruh isi prompt (judul, teks, tag, kategori)
+ikut tertanam di dalam URL, hanya di-encode, tidak dienkripsi. Siapa pun yang memegang
+tautannya bisa membaca isi prompt Anda. Jangan bagikan prompt yang berisi kata sandi,
+kunci API, atau data pribadi. Hal yang sama berlaku untuk **Open in ChatGPT / Claude**:
+teks prompt dikirim lewat alamat chatgpt.com atau claude.ai.
 
 ## License
 
