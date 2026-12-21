@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://prolib.alfindigital.com/sitemap.xml
+Sitemap: https://promptly-alfindigital.pages.dev/sitemap.xml
