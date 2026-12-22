@@ -14,7 +14,7 @@ export const INTRO = {
   ],
   dataTitle: "Where your data is stored",
   dataText:
-    "Your prompts are saved in this browser's local storage on this device. Promptly has no account and does not upload your prompts. Clearing site data, or switching browser or device, removes access to them, so export a backup now and then.",
+    "Your prompts are saved in this browser's local storage on this device. Promptly has no account and does not upload your prompts. Only when you press Open in ChatGPT or Claude does that prompt go to the site you chose, inside the link. Clearing site data, or switching browser or device, removes access to them, so export a backup now and then.",
   faqTitle: "Questions",
   faq: [
     {
@@ -23,7 +23,7 @@ export const INTRO = {
     },
     {
       q: "Where are my prompts stored?",
-      a: "Everything is saved in your browser's local storage. Nothing is sent to a server. Export a backup any time to move between devices.",
+      a: "Everything is saved in your browser's local storage. Promptly has no server that receives them. If you press Open in ChatGPT or Claude, that prompt is sent to the site you chose. Export a backup any time to move between devices.",
     },
     {
       q: "Can I use variables in prompts?",

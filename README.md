@@ -1,8 +1,9 @@
 # Promptly — AI Prompt Library
 
 A fast, **local-first** library for your AI prompts. Save, tag, categorize, search,
-and reuse your best prompts right in the browser. No sign-up, no servers — your data
-lives in `localStorage` and never leaves your device.
+and reuse your best prompts right in the browser. No sign-up, no servers: your data
+lives in `localStorage` and stays on your device, unless you share a link or press
+**Open in ChatGPT / Claude**.
 
 **Live demo:** https://promptly-alfindigital.pages.dev (data stays in your own browser).
 
@@ -36,7 +37,7 @@ a service worker caches the app shell for offline use.
 
 ## Develop
 
-Needs Node.js and npm (a `package-lock.json` is included; `bun` also works, `bun.lock` is included).
+Needs Node.js and npm (a `package-lock.json` is included).
 
 ```bash
 npm install
