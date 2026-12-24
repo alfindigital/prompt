@@ -1,3 +1,4 @@
+import { RevisionCompare } from "./RevisionCompare";
 import { useState } from "react";
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle,
@@ -33,12 +34,14 @@ export function PromptDetailDialog({
 }: PromptDetailDialogProps) {
   const actions = usePromptActions(prompt, onUpdate);
   const [showHistory, setShowHistory] = useState(false);
+  const [comparison, setComparison] = useState<number | null>(null);
   const category = categories.find((c) => c.id === prompt.category);
   const variableCount = hasVariables(prompt.content);
   const history = prompt.history ?? [];
 
   const handleRestore = (index: number) => {
-    restoreRevision(prompt.id, index);
+    if (!restoreRevision(prompt.id, index)) return toast.error("Version unavailable");
+    setComparison(null);
     onUpdate();
     toast.success("Reverted to earlier version");
   };
@@ -136,14 +139,23 @@ export function PromptDetailDialog({
             {showHistory && (
               <ul className="mt-2 space-y-1.5">
                 {history.map((rev, i) => (
-                  <li key={i} className="flex items-center justify-between gap-2 rounded-lg bg-secondary/40 px-3 py-2">
-                    <div className="min-w-0">
-                      <p className="text-xs font-medium truncate">{rev.title}</p>
-                      <p className="text-[10px] text-foreground/50">{new Date(rev.saved_at).toLocaleString()}</p>
+                  <li key={i} className="rounded-lg bg-secondary/40 px-3 py-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="text-xs font-medium truncate">{rev.title}</p>
+                        <p className="text-[10px] text-foreground/50">{new Date(rev.saved_at).toLocaleString()}</p>
+                      </div>
+                      <Button size="sm" variant="outline" aria-expanded={comparison === i}
+                        onClick={() => setComparison(comparison === i ? null : i)}>
+                        {comparison === i ? "Hide changes" : "Compare"}
+                      </Button>
                     </div>
-                    <Button size="sm" variant="ghost" className="h-7 text-xs gap-1 rounded-lg shrink-0" onClick={() => handleRestore(i)}>
-                      <RotateCcw className="h-3 w-3" /> Restore
-                    </Button>
+                    {comparison === i && <>
+                      <RevisionCompare current={prompt} earlier={rev} categories={categories} />
+                      <Button size="sm" variant="ghost" className="mt-2 h-7 text-xs gap-1 rounded-lg shrink-0" onClick={() => handleRestore(i)}>
+                        <RotateCcw className="h-3 w-3" /> Restore
+                      </Button>
+                    </>}
                   </li>
                 ))}
               </ul>

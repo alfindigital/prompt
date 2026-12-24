@@ -3,7 +3,7 @@
 // fully usable offline after the first visit. Bump CACHE when the shell changes:
 // activate deletes every other cache name.
 
-const CACHE = "promptly-v2";
+const CACHE = "promptly-v3";
 const CORE = ["/", "/manifest.json", "/favicon.svg"];
 
 self.addEventListener("install", (event) => {

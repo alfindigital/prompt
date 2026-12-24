@@ -22,7 +22,7 @@ npm run dev       # then open the address it prints
 - **Fill-in `{{variables}}`** — placeholders are detected and you fill them in before copying
 - **Command palette** (`Ctrl`/`Cmd` + `K`) for search and quick actions
 - **Full-text search**, tag filters, and sort by name / newest / recently used / most used
-- **Version history** with one-click restore, plus automatic local snapshots
+- **Version history** with a comparison of the current and earlier versions before restore, plus automatic local snapshots
 - **Markdown** editing + preview, with code-block copy buttons
 - **Open in ChatGPT / Claude**, copy as formatted text, or share via link
 - **Bulk actions**: favorite, move to category, add tags, delete (with undo)
