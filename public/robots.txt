@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://promptly-alfindigital.pages.dev/sitemap.xml
+Sitemap: https://promptkit.web.id/sitemap.xml

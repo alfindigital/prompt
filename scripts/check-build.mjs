@@ -1,7 +1,7 @@
 // Post-build gate: raw HTML (no JavaScript) must carry real content and SEO tags.
 import fs from "node:fs";
 
-const ORIGIN = "https://promptly-alfindigital.pages.dev";
+const ORIGIN = "https://promptkit.web.id";
 const dist = (f) => new URL(`../dist/${f}`, import.meta.url);
 const read = (f) => fs.readFileSync(dist(f), "utf8");
 const exists = (f) => fs.existsSync(dist(f));

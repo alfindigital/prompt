@@ -8,7 +8,7 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 // Static output. The React app renders on the server (first-visit screen) and
 // hydrates in the browser as one island at "/".
 export default defineConfig({
-  site: "https://promptly-alfindigital.pages.dev",
+  site: "https://promptkit.web.id",
   output: "static",
   trailingSlash: "ignore",
   devToolbar: { enabled: false },

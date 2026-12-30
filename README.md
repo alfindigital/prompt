@@ -5,7 +5,7 @@ and reuse your best prompts right in the browser. No sign-up, no servers: your d
 lives in `localStorage` and stays on your device, unless you share a link or press
 **Open in ChatGPT / Claude**.
 
-**Live demo:** https://promptly-alfindigital.pages.dev (data stays in your own browser).
+**Live demo:** https://promptkit.web.id (data stays in your own browser; mirror `https://promptly-alfindigital.pages.dev` stays online).
 
 Or run it on your own computer:
 

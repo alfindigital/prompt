@@ -1,1 +1,1 @@
-export const SITE_URL = "https://promptly-alfindigital.pages.dev";
+export const SITE_URL = "https://promptkit.web.id";
